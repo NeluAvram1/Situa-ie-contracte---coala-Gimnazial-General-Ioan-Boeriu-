@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registru Contracte — Școală</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1117;
+    --ink-soft: #2d3748;
+    --ink-muted: #718096;
+    --ink-faint: #a0aec0;
+    --paper: #fafaf9;
+    --paper2: #f4f3f0;
+    --paper3: #ede9e3;
+    --line: #e8e4dd;
+    --line-strong: #d4cfc7;
+    --accent: #c84b31;
+    --accent-light: #f4ede9;
+    --accent-dark: #9e3622;
+    --gold: #b8860b;
+    --gold-light: #fdf6e3;
+    --green: #2d6a4f;
+    --green-light: #d8f3dc;
+    --blue: #1a4f8a;
+    --blue-light: #dbeafe;
+    --radius: 6px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 1px 3px rgba(13,17,23,.06), 0 1px 2px rgba(13,17,23,.04);
+    --shadow: 0 4px 12px rgba(13,17,23,.08), 0 2px 4px rgba(13,17,23,.04);
+    --shadow-lg: 0 16px 40px rgba(13,17,23,.12), 0 4px 8px rgba(13,17,23,.06);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 15px; }
+  body { font-family: var(--font-body); background: var(--paper); color: var(--ink); min-height: 100vh; }
+
+  /* ── SIDEBAR LAYOUT ── */
+  .app-shell { display: flex; min-height: 100vh; }
+  .sidebar { width: 240px; background: var(--ink); color: var(--paper); position: fixed; top: 0; left: 0; height: 100vh; display: flex; flex-direction: column; z-index: 100; flex-shrink: 0; }
+  .sidebar-brand { padding: 28px 24px 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .brand-icon { width: 36px; height: 36px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 10px; }
+  .brand-name { font-family: var(--font-head); font-size: 1rem; font-weight: 700; letter-spacing: .02em; line-height: 1.3; }
+  .brand-sub { font-size: .72rem; color: rgba(255,255,255,.4); margin-top: 2px; text-transform: uppercase; letter-spacing: .08em; }
+  .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+  .nav-section-label { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.3); padding: 12px 12px 6px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 6px; cursor: pointer; font-size: .88rem; font-weight: 500; color: rgba(255,255,255,.6); transition: all .15s; position: relative; user-select: none; }
+  .nav-item:hover { background: rgba(255,255,255,.06); color: rgba(255,255,255,.9); }
+  .nav-item.active { background: var(--accent); color: #fff; font-weight: 600; }
+  .nav-item .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+  .nav-badge { background: var(--accent); color: #fff; border-radius: 999px; font-size: .65rem; padding: 1px 7px; margin-left: auto; font-weight: 700; }
+  .nav-item.active .nav-badge { background: rgba(255,255,255,.3); }
+  .sidebar-footer { padding: 16px; border-top: 1px solid rgba(255,255,255,.08); }
+  .sidebar-footer p { font-size: .7rem; color: rgba(255,255,255,.25); line-height: 1.5; }
+
+  .main-content { margin-left: 240px; flex: 1; min-height: 100vh; }
+  .page-header { padding: 32px 36px 0; }
+  .page-header h1 { font-family: var(--font-head); font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; }
+  .page-header p { color: var(--ink-muted); font-size: .9rem; margin-top: 4px; }
+  .page-body { padding: 24px 36px 40px; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── CARDS ── */
+  .card { background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .card-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .card-title { font-family: var(--font-head); font-size: .95rem; font-weight: 700; letter-spacing: .01em; }
+  .card-body { padding: 20px; }
+
+  /* ── BUTTONS ── */
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: var(--radius); border: none; cursor: pointer; font-family: var(--font-body); font-size: .85rem; font-weight: 600; transition: all .15s; white-space: nowrap; letter-spacing: .01em; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-success { background: var(--green); color: #fff; }
+  .btn-success:hover { background: #1e4d39; }
+  .btn-danger { background: #c0392b; color: #fff; }
+  .btn-danger:hover { background: #a93226; }
+  .btn-warning { background: var(--gold); color: #fff; }
+  .btn-outline { background: #fff; border: 1.5px solid var(--line-strong); color: var(--ink-soft); }
+  .btn-outline:hover { background: var(--paper2); border-color: var(--ink-muted); }
+  .btn-sm { padding: 4px 11px; font-size: .78rem; }
+  .btn-ghost { background: transparent; border: 1.5px solid transparent; color: var(--ink-muted); padding: 5px 10px; }
+  .btn-ghost:hover { background: var(--paper2); color: var(--ink); }
+
+  /* ── FORMS ── */
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: .75rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .06em; }
+  input, select, textarea { width: 100%; padding: 9px 13px; border: 1.5px solid var(--line-strong); border-radius: var(--radius); font-size: .88rem; font-family: var(--font-body); background: #fff; color: var(--ink); transition: border .15s, box-shadow .15s; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,75,49,.1); }
+  textarea { resize: vertical; min-height: 70px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .form-error { color: var(--accent); font-size: .78rem; margin-top: 3px; }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  th { background: var(--paper2); color: var(--ink-muted); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; padding: 10px 14px; text-align: left; border-bottom: 2px solid var(--line); white-space: nowrap; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--paper); }
+
+  /* ── BADGES ── */
+  .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .03em; }
+  .badge-activ { background: var(--green-light); color: var(--green); }
+  .badge-expirat { background: #fde8e8; color: #c0392b; }
+  .badge-reziliat { background: var(--paper3); color: var(--ink-muted); }
+  .badge-warning { background: var(--gold-light); color: var(--gold); }
+  .badge-info { background: var(--blue-light); color: var(--blue); }
+
+  /* ── STATS ── */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .stat-card { background: #fff; border-radius: var(--radius-lg); padding: 20px 22px; border: 1px solid var(--line); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+  .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .stat-blue::before { background: var(--blue); }
+  .stat-green::before { background: var(--green); }
+  .stat-red::before { background: var(--accent); }
+  .stat-orange::before { background: var(--gold); }
+  .stat-label { font-size: .72rem; color: var(--ink-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+  .stat-value { font-family: var(--font-head); font-size: 2.2rem; font-weight: 800; margin-top: 6px; line-height: 1; letter-spacing: -.02em; }
+  .stat-sub { font-size: .75rem; color: var(--ink-faint); margin-top: 5px; }
+
+  /* ── TIMELINE ── */
+  .timeline-wrap { overflow-x: auto; }
+  .timeline { min-width: 700px; }
+  .timeline-header { display: grid; grid-template-columns: 190px repeat(12, 1fr); gap: 2px; margin-bottom: 6px; }
+  .timeline-header span { font-size: .65rem; font-weight: 700; color: var(--ink-faint); text-align: center; text-transform: uppercase; letter-spacing: .05em; }
+  .timeline-row { display: grid; grid-template-columns: 190px repeat(12, 1fr); gap: 2px; margin-bottom: 3px; align-items: center; }
+  .timeline-label { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 10px; font-weight: 500; }
+  .timeline-cell { height: 18px; border-radius: 2px; background: var(--paper3); }
+  .timeline-cell.active-month { background: var(--accent); opacity: .75; }
+  .timeline-cell.start-month { border-radius: 5px 0 0 5px; opacity: 1; }
+  .timeline-cell.end-month { border-radius: 0 5px 5px 0; opacity: 1; }
+  .timeline-cell.single-month { border-radius: 5px; opacity: 1; }
+
+  /* ── MODALS ── */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(13,17,23,.55); z-index: 200; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(3px); }
+  .modal-overlay.open { display: flex; }
+  .modal { background: #fff; border-radius: 14px; box-shadow: var(--shadow-lg); width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; border: 1px solid var(--line); }
+  .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: #fff; z-index: 1; }
+  .modal-title { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; }
+  .modal-close { background: var(--paper2); border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; color: var(--ink-muted); font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all .15s; }
+  .modal-close:hover { background: var(--paper3); color: var(--ink); }
+  .modal-body { padding: 24px; }
+  .modal-footer { padding: 14px 24px; border-top: 1px solid var(--line); display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; background: var(--paper); border-radius: 0 0 14px 14px; }
+
+  /* ── ALERTS ── */
+  .alert-banner { border-radius: var(--radius); padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 12px; border-left: 3px solid; }
+  .alert-banner.warning { background: var(--gold-light); border-color: var(--gold); }
+  .alert-banner.danger { background: #fde8e8; border-color: var(--accent); }
+  .alert-banner.success { background: var(--green-light); border-color: var(--green); }
+  .alert-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-content h4 { font-size: .9rem; font-weight: 700; margin-bottom: 4px; }
+  .alert-content p, .alert-content li { font-size: .85rem; }
+
+  /* ── CHIPS ── */
+  .zile-chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
+  .zile-ok { background: var(--green-light); color: var(--green); }
+  .zile-warn { background: var(--gold-light); color: var(--gold); }
+  .zile-danger { background: #fde8e8; color: #c0392b; }
+  .zile-expired { background: var(--paper3); color: var(--ink-muted); }
+
+  /* ── SEARCH BAR ── */
+  .search-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .search-input-wrap { position: relative; flex: 1; min-width: 180px; }
+  .search-input-wrap input { padding-left: 38px; }
+  .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-faint); font-size: .95rem; pointer-events: none; }
+  .filter-select { width: auto; min-width: 140px; }
+
+  .pdf-viewer { width: 100%; height: 70vh; border: 1px solid var(--line); border-radius: var(--radius); }
+
+  /* ── TOAST ── */
+  #toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 999; display: flex; flex-direction: column; gap: 8px; }
+  .toast { background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 8px; font-size: .85rem; font-family: var(--font-body); box-shadow: var(--shadow-lg); max-width: 300px; animation: slideIn .2s ease; display: flex; align-items: center; gap: 8px; }
+  .toast.success { border-left: 3px solid var(--green); }
+  .toast.error { border-left: 3px solid var(--accent); }
+  .toast.warning { border-left: 3px solid var(--gold); }
+  @keyframes slideIn { from { transform: translateX(60px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  /* ── UTILITIES ── */
+  .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; } .mt-4 { margin-top: 16px; }
+  .flex { display: flex; } .items-center { align-items: center; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .justify-between { justify-content: space-between; }
+  .text-muted { color: var(--ink-muted); font-size: .83rem; }
+  .w-full { width: 100%; } .nowrap { white-space: nowrap; }
+  .empty-state { text-align: center; padding: 56px 20px; color: var(--ink-faint); }
+  .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 12px; opacity: .5; }
+  .empty-state p { font-size: .9rem; }
+  .divider { height: 1px; background: var(--line); margin: 20px 0; }
+
+  /* ── REPORT CARDS ── */
+  .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr)); gap: 20px; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; flex-wrap: wrap; }
+    .main-content { margin-left: 0; }
+    .sidebar-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; }
+    .nav-item { padding: 7px 12px; font-size: .8rem; }
+    .sidebar-footer { display: none; }
+    .page-header { padding: 20px 20px 0; }
+    .page-body { padding: 16px 20px 30px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .stat-value { font-size: 1.6rem; }
+  }
+  @media print {
+    .sidebar, .btn, .modal-overlay, #toast-container { display: none !important; }
+    .main-content { margin-left: 0; }
+    .page { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">📋</div>
+    <div class="brand-name">Registru Contracte</div>
+    <div class="brand-sub">Gestiune instituție</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Meniu principal</div>
+    <div class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">◼</span> Dashboard
+    </div>
+    <div class="nav-item" data-page="contracte">
+      <span class="nav-icon">📄</span> Contracte
+    </div>
+    <div class="nav-item" data-page="societati">
+      <span class="nav-icon">🏢</span> Societăți
+    </div>
+    <div class="nav-item" data-page="alerte">
+      <span class="nav-icon">🔔</span> Alerte
+      <span class="nav-badge" id="alertBadge" style="display:none">0</span>
+    </div>
+    <div class="nav-section-label" style="margin-top:8px">Utilitare</div>
+    <div class="nav-item" data-page="rapoarte">
+      <span class="nav-icon">📊</span> Rapoarte
+    </div>
+    <div class="nav-item" data-page="setari">
+      <span class="nav-icon">⚙</span> Setări
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <p>v1.0 · Date salvate local</p>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div class="page-header">
+    <h1>Școala Gimnazială „General Ioan Boeriu"</h1>
+    <p>Vizualizare anuală a contractelor active</p>
+  </div>
+  <div class="page-body">
+    <div class="card mb-6" style="padding: 14px 20px">
+      <div class="flex items-center gap-3" style="flex-wrap:wrap">
+        <label style="margin:0;font-size:.78rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em">An:</label>
+        <select id="dashYear" style="width:auto;min-width:90px;" onchange="renderDashboard()"></select>
+        <select id="dashFilterSoc" class="filter-select" onchange="renderDashboard()"><option value="">Toate societățile</option></select>
+        <select id="dashFilterStatus" class="filter-select" onchange="renderDashboard()">
+          <option value="">Toate statusurile</option>
+          <option value="Activ">Activ</option><option value="Expirat">Expirat</option><option value="Reziliat">Reziliat</option>
+        </select>
+      </div>
+    </div>
+    <div class="stats-grid" id="dashStats"></div>
+    <div class="card mb-6">
+      <div class="card-header"><span class="card-title">Timeline contracte</span></div>
+      <div class="card-body">
+        <div class="timeline-wrap"><div class="timeline" id="dashTimeline"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Contracte în <span id="dashYearLabel"></span></span></div>
+      <div class="table-wrap" id="dashTable"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTRACTE -->
+<div id="page-contracte" class="page">
+  <div class="page-header">
+    <div class="flex items-center justify-between" style="flex-wrap:wrap;gap:12px">
+      <div><h1>Contracte</h1><p>Administrează toate contractele instituției</p></div>
+      <button class="btn btn-primary" onclick="openContractModal()">＋ Contract nou</button>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="search-bar">
+          <div class="search-input-wrap" style="flex:2;min-width:220px">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="contractSearch" placeholder="Caută denumire, societate, nr contract…" oninput="renderContracts()">
+          </div>
+          <select id="contractFilterSoc" class="filter-select" onchange="renderContracts()"><option value="">Toate societățile</option></select>
+          <select id="contractFilterStatus" class="filter-select" onchange="renderContracts()">
+            <option value="">Toate statusurile</option>
+            <option value="Activ">Activ</option><option value="Expirat">Expirat</option><option value="Reziliat">Reziliat</option>
+          </select>
+          <select id="contractSort" class="filter-select" onchange="renderContracts()">
+            <option value="expirare">Sortare: Expirare</option>
+            <option value="societate">Sortare: Societate</option>
+            <option value="status">Sortare: Status</option>
+            <option value="data_sem">Sortare: Data semnare</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrap" id="contracteTable"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIETĂȚI -->
+<div id="page-societati" class="page">
+  <div class="page-header">
+    <div class="flex items-center justify-between" style="flex-wrap:wrap;gap:12px">
+      <div><h1>Societăți</h1><p>Gestionează lista de societăți partenere</p></div>
+      <button class="btn btn-primary" onclick="openCompanyModal()">＋ Societate nouă</button>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="socSearch" placeholder="Caută societate, CUI…" oninput="renderCompanies()">
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrap" id="societatiTable"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ALERTE -->
+<div id="page-alerte" class="page">
+  <div class="page-header"><h1>Alerte</h1><p>Contracte ce necesită atenție imediată</p></div>
+  <div class="page-body" id="alerteContent"></div>
+</div>
+
+<!-- RAPOARTE -->
+<div id="page-rapoarte" class="page">
+  <div class="page-header"><h1>Rapoarte &amp; Export</h1><p>Exportă, importă și tipărește datele</p></div>
+  <div class="page-body">
+    <div class="report-grid">
+      <div class="card">
+        <div class="card-header"><span class="card-title">📤 Export CSV</span></div>
+        <div class="card-body">
+          <p class="text-muted" style="margin-bottom:14px">Exportă lista contractelor (fără PDF) în format CSV, compatibil Excel.</p>
+          <button class="btn btn-primary w-full" onclick="exportCSV()">Descarcă CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">💾 Backup JSON</span></div>
+        <div class="card-body">
+          <p class="text-muted" style="margin-bottom:14px">Backup complet inclusiv PDF-uri (base64). Poate fi voluminios dacă există PDF-uri.</p>
+          <button class="btn btn-success w-full" onclick="exportJSON()">Descarcă JSON</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">📥 Import JSON</span></div>
+        <div class="card-body">
+          <p class="text-muted" style="margin-bottom:14px">Restaurează date dintr-un backup JSON. <strong>Atenție: suprascrie datele actuale!</strong></p>
+          <input type="file" id="importFile" accept=".json" style="margin-bottom:10px">
+          <button class="btn btn-warning w-full" onclick="importJSON()">Importă JSON</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">🖨️ Tipărire</span></div>
+        <div class="card-body">
+          <p class="text-muted" style="margin-bottom:10px">Printează lista contractelor pentru un an.</p>
+          <select id="printYear" style="margin-bottom:10px"></select>
+          <button class="btn btn-outline w-full" onclick="printContracts()">🖨️ Printează</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETĂRI -->
+<div id="page-setari" class="page">
+  <div class="page-header"><h1>Setări</h1><p>Configurații aplicație</p></div>
+  <div class="page-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px">
+      <div class="card">
+        <div class="card-header"><span class="card-title">🔔 Notificări</span></div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>Zile avertizare înainte de expirare</label>
+            <input type="number" id="settingsDays" min="1" max="180" value="30">
+          </div>
+          <button class="btn btn-primary" onclick="saveSettings()">Salvează</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">🗄️ Date demo</span></div>
+        <div class="card-body">
+          <p class="text-muted" style="margin-bottom:14px">Resetează aplicația la datele de demonstrație inițiale. Datele actuale vor fi șterse.</p>
+          <button class="btn btn-danger" onclick="confirmResetDemo()">🔄 Resetează la date demo</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">🗑️ Ștergere date</span></div>
+        <div class="card-body">
+          <p class="text-muted" style="margin-bottom:14px">Șterge toate contractele. Societățile rămân.</p>
+          <button class="btn btn-danger" onclick="confirmClearAll()">🗑️ Șterge tot</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">ℹ️ Despre</span></div>
+        <div class="card-body">
+          <p class="text-muted">Registru Contracte v1.0 — aplicație offline pentru gestionarea contractelor instituției școlare.</p>
+          <p class="text-muted" style="margin-top:8px">Datele sunt salvate local în browser (localStorage).</p>
+          <div id="storageInfo" class="mt-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- MODAL CONTRACT -->
+<div class="modal-overlay" id="contractModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="contractModalTitle">Contract nou</span>
+      <button class="modal-close" onclick="closeModal('contractModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cId">
+      <div class="form-grid">
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Denumire contract *</label>
+          <input type="text" id="cDenumire" placeholder="ex: Mentenanță IT">
+          <div class="form-error" id="errDenumire"></div>
+        </div>
+        <div class="form-group">
+          <label>Societate *</label>
+          <select id="cSocietate" onchange="onSocChange()"><option value="">— selectează —</option></select>
+          <div class="form-error" id="errSocietate"></div>
+        </div>
+        <div class="form-group">
+          <label>CUI Societate</label>
+          <input type="text" id="cCUI" placeholder="ex: 12345678">
+        </div>
+        <div class="form-group">
+          <label>Număr contract</label>
+          <input type="text" id="cNr" placeholder="ex: 123/2024">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="cStatus">
+            <option value="Activ">Activ</option>
+            <option value="Expirat">Expirat</option>
+            <option value="Reziliat">Reziliat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Data semnării</label>
+          <input type="date" id="cDataSem">
+        </div>
+        <div class="form-group">
+          <label>Data început valabilitate *</label>
+          <input type="date" id="cDataInceput">
+          <div class="form-error" id="errDataInceput"></div>
+        </div>
+        <div class="form-group">
+          <label>Data sfârșit valabilitate *</label>
+          <input type="date" id="cDataSfarsit">
+          <div class="form-error" id="errDataSfarsit"></div>
+        </div>
+        <div class="form-group">
+          <label>Valoare</label>
+          <input type="number" id="cValoare" min="0" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label>Monedă</label>
+          <select id="cMoneda"><option>RON</option><option>EUR</option><option>USD</option></select>
+        </div>
+        <div class="form-group">
+          <label>Responsabil</label>
+          <input type="text" id="cResponsabil" placeholder="Numele responsabilului">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Observații</label>
+          <textarea id="cObservatii" placeholder="Notițe suplimentare…"></textarea>
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Atașament PDF</label>
+          <input type="file" id="cPDF" accept=".pdf" onchange="handlePDFUpload(this)">
+          <div id="pdfStatus" class="text-muted" style="margin-top:6px;font-size:.8rem">Niciun PDF atașat</div>
+          <div id="pdfActions" style="margin-top:8px;display:none;gap:8px">
+            <button type="button" class="btn btn-sm btn-outline" onclick="viewCurrentPDF()">👁️ Vizualizează</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="removePDF()">🗑️ Elimină PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('contractModal')">Anulează</button>
+      <button class="btn btn-primary" onclick="saveContract()">💾 Salvează</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL COMPANY -->
+<div class="modal-overlay" id="companyModal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <span class="modal-title" id="companyModalTitle">Societate nouă</span>
+      <button class="modal-close" onclick="closeModal('companyModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="socId">
+      <div class="form-group">
+        <label>Denumire societate *</label>
+        <input type="text" id="socNume" placeholder="ex: Firm SRL">
+        <div class="form-error" id="errSocNume"></div>
+      </div>
+      <div class="form-group">
+        <label>CUI</label>
+        <input type="text" id="socCUI" placeholder="ex: 12345678 (sau gol dacă necunoscut)">
+        <div class="form-error" id="errSocCUI"></div>
+      </div>
+      <div class="form-group">
+        <label>Note</label>
+        <textarea id="socNote" placeholder="Observații…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('companyModal')">Anulează</button>
+      <button class="btn btn-primary" onclick="saveCompany()">💾 Salvează</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PDF -->
+<div class="modal-overlay" id="pdfModal">
+  <div class="modal" style="max-width:900px">
+    <div class="modal-header">
+      <span class="modal-title" id="pdfModalTitle">Vizualizare PDF</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-sm btn-primary" id="pdfDownloadBtn">⬇️ Descarcă</button>
+        <button class="modal-close" onclick="closePDFModal()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" style="padding:12px">
+      <iframe id="pdfFrame" class="pdf-viewer" src="about:blank"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ALERT STARTUP -->
+<div class="modal-overlay" id="alertModal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-header">
+      <span class="modal-title">⚠️ Alerte contracte</span>
+      <button class="modal-close" onclick="closeModal('alertModal')">✕</button>
+    </div>
+    <div class="modal-body" id="alertModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="goToAlerts()">Vezi toate alertele</button>
+      <button class="btn btn-outline" onclick="closeModal('alertModal')">Închide</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <span class="modal-title" id="confirmTitle">Confirmare</span>
+      <button class="modal-close" onclick="closeModal('confirmModal')">✕</button>
+    </div>
+    <div class="modal-body"><p id="confirmMessage" style="font-size:.9rem;line-height:1.6;color:var(--ink-soft)"></p></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('confirmModal')">Anulează</button>
+      <button class="btn btn-danger" id="confirmBtn">Confirmă</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+let appState = { contracts: [], companies: [], settings: { alertDays: 30 }, notified: [], nextId: 1, nextCid: 1 };
+let currentPDFData = null;
+let editingPDFCleared = false;
+let companyModalFromContract = false;
+
+const today = new Date(); today.setHours(0,0,0,0);
+const ty = today.getFullYear();
+
+// ============================================================
+// INITIAL DATA
+// ============================================================
+const INITIAL_COMPANIES = [
+  { id:'c1', name:'Agrogyp SRL', cui:'15978352', note:'' },
+  { id:'c2', name:'Diamiso Construct SRL', cui:'19256590', note:'' },
+  { id:'c3', name:'Horado International SRL', cui:'10984299', note:'' },
+  { id:'c4', name:'Ecosal Re Li Vo SRL', cui:'28112594', note:'' },
+  { id:'c5', name:'Mavido Impex SRL', cui:'17032473', note:'' },
+  { id:'c6', name:'Adi Com Soft SRL', cui:'13390096', note:'' },
+  { id:'c7', name:'Vitus Zoltan PFA', cui:'19479258', note:'' },
+  { id:'c8', name:'Probitec SRL', cui:'25522123', note:'' },
+  { id:'c9', name:'Derayo It Service SRL', cui:'44047005', note:'' },
+  { id:'c10', name:'Gival Electrosistem SRL', cui:'38291012', note:'' },
+  { id:'c11', name:'Hornbach Centrala SRL', cui:'17777320', note:'' },
+  { id:'c12', name:'Poparad Emil PFA', cui:'38011082', note:'' },
+  { id:'c13', name:'DDB Moving SRL', cui:'52510967', note:'' },
+  { id:'c14', name:'A & V 2008 Solutions SRL', cui:'24668202', note:'' },
+  { id:'c15', name:'E.ON Energie Romania SA', cui:'22043010', note:'' },
+  { id:'c16', name:'DIGI Romania SA', cui:'5888716', note:'' },
+  { id:'c17', name:'Edenred Romania SRL', cui:'10696741', note:'' },
+  { id:'c18', name:'Certsign SA', cui:'18288250', note:'' },
+  { id:'c19', name:'Camelnic Terapy SRL', cui:'29047931', note:'' },
+  { id:'c20', name:'Ghisa Ion II', cui:'19485357', note:'' },
+  { id:'c21', name:'Euro Nova SRL', cui:'13791349', note:'' },
+  { id:'c22', name:'Servicii Coșerit', cui:'', note:'⚠️ CUI de completat' }
+];
+
+function ds(y,m,d){ return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+
+const d20 = new Date(today); d20.setDate(d20.getDate()+20);
+const d20s = d20.toISOString().slice(0,10);
+const d8 = new Date(today); d8.setDate(d8.getDate()-8);
+const d8s = d8.toISOString().slice(0,10);
+
+const DEMO_CONTRACTS = [
+  { id:1, denumire:'Mentenanță IT', societateId:'c6', societateNume:'Adi Com Soft SRL', cui:'13390096', nr:`45/${ty-1}`, dataSem:ds(ty-1,1,10), dataInceput:ds(ty-1,1,15), dataFinal:ds(ty,6,15), valoare:12000, moneda:'RON', responsabil:'Ion Popescu', observatii:'Suport tehnic + asistență remote', status:'Activ', pdfData:null, pdfName:null },
+  { id:2, denumire:'Energie electrică', societateId:'c15', societateNume:'E.ON Energie Romania SA', cui:'22043010', nr:`1122/${ty-1}`, dataSem:ds(ty-1,3,1), dataInceput:ds(ty-1,4,1), dataFinal:d20s, valoare:48000, moneda:'RON', responsabil:'Maria Ionescu', observatii:'', status:'Activ', pdfData:null, pdfName:null },
+  { id:3, denumire:'Internet + Telefonie', societateId:'c16', societateNume:'DIGI Romania SA', cui:'5888716', nr:`300/${ty}`, dataSem:ds(ty,1,5), dataInceput:ds(ty,1,5), dataFinal:ds(ty,12,31), valoare:3600, moneda:'RON', responsabil:'Maria Ionescu', observatii:'Pachet Business 1Gbps', status:'Activ', pdfData:null, pdfName:null },
+  { id:4, denumire:'Lucrări construcție anexă', societateId:'c2', societateNume:'Diamiso Construct SRL', cui:'19256590', nr:`88/${ty-1}`, dataSem:ds(ty-1,5,20), dataInceput:ds(ty-1,6,1), dataFinal:ds(ty-1,11,30), valoare:125000, moneda:'RON', responsabil:'Andrei Stan', observatii:'Finalizat în termen', status:'Expirat', pdfData:null, pdfName:null },
+  { id:5, denumire:'Servicii curățenie', societateId:'c5', societateNume:'Mavido Impex SRL', cui:'17032473', nr:`55/${ty}`, dataSem:ds(ty,1,3), dataInceput:ds(ty,1,4), dataFinal:ds(ty+1,1,3), valoare:18000, moneda:'RON', responsabil:'Elena Dumitrescu', observatii:'', status:'Activ', pdfData:null, pdfName:null },
+  { id:6, denumire:'Certificat digital', societateId:'c18', societateNume:'Certsign SA', cui:'18288250', nr:'2024-cert', dataSem:ds(ty,2,1), dataInceput:ds(ty,2,1), dataFinal:d8s, valoare:450, moneda:'RON', responsabil:'Secretariat', observatii:'Reînnoire anuală', status:'Expirat', pdfData:null, pdfName:null },
+  { id:7, denumire:'Tichete de masă', societateId:'c17', societateNume:'Edenred Romania SRL', cui:'10696741', nr:`777/${ty}`, dataSem:ds(ty,1,15), dataInceput:ds(ty,2,1), dataFinal:ds(ty+1,1,31), valoare:36000, moneda:'RON', responsabil:'Contabilitate', observatii:'', status:'Activ', pdfData:null, pdfName:null },
+  { id:8, denumire:'Servicii coșerit', societateId:'c22', societateNume:'Servicii Coșerit', cui:'', nr:`10/${ty}`, dataSem:ds(ty,3,1), dataInceput:ds(ty,3,1), dataFinal:ds(ty,8,31), valoare:800, moneda:'RON', responsabil:'', observatii:'Coșerit anual', status:'Activ', pdfData:null, pdfName:null },
+  { id:9, denumire:'Materiale didactice', societateId:'c21', societateNume:'Euro Nova SRL', cui:'13791349', nr:`99/${ty-1}`, dataSem:ds(ty-1,8,10), dataInceput:ds(ty-1,9,1), dataFinal:ds(ty-1,12,31), valoare:15000, moneda:'RON', responsabil:'Director', observatii:'Finalizat', status:'Reziliat', pdfData:null, pdfName:null },
+  { id:10, denumire:'Reparații electrice', societateId:'c10', societateNume:'Gival Electrosistem SRL', cui:'38291012', nr:`201/${ty}`, dataSem:ds(ty,4,1), dataInceput:ds(ty,4,5), dataFinal:ds(ty+1,4,4), valoare:22000, moneda:'RON', responsabil:'Administrator', observatii:'Revizie anuală', status:'Activ', pdfData:null, pdfName:null }
+];
+
+// ============================================================
+// STATE MANAGEMENT
+// ============================================================
+function loadState() {
+  try {
+    const raw = localStorage.getItem('registruContracte_v2');
+    if (raw) { appState = JSON.parse(raw); if (!appState.settings) appState.settings = {alertDays:30}; if (!appState.notified) appState.notified = []; }
+    else initDemoData();
+  } catch(e) { initDemoData(); }
+}
+
+function saveState() {
+  try { localStorage.setItem('registruContracte_v2', JSON.stringify(appState)); return true; }
+  catch(e) { if(e.name==='QuotaExceededError') showToast('Spațiu localStorage insuficient!','error'); return false; }
+}
+
+function initDemoData() {
+  appState = { contracts: JSON.parse(JSON.stringify(DEMO_CONTRACTS)), companies: JSON.parse(JSON.stringify(INITIAL_COMPANIES)), settings: {alertDays:30}, notified:[], nextId:11, nextCid:23 };
+  saveState();
+}
+
+// ============================================================
+// CRUD
+// ============================================================
+function addContract(c) { c.id = appState.nextId++; appState.contracts.push(c); saveState(); }
+function updateContract(c) { const i=appState.contracts.findIndex(x=>x.id===c.id); if(i>=0){appState.contracts[i]=c;saveState();} }
+function deleteContract(id) { appState.contracts=appState.contracts.filter(x=>x.id!==id); appState.notified=appState.notified.filter(x=>x!==id); saveState(); }
+function addCompany(c) { c.id='c'+appState.nextCid++; appState.companies.push(c); saveState(); }
+function updateCompany(c) { const i=appState.companies.findIndex(x=>x.id===c.id); if(i>=0){appState.companies[i]=c;saveState();} }
+function deleteCompany(id) {
+  if(appState.contracts.some(x=>x.societateId===id)){showToast('Societatea este utilizată în contracte!','error');return;}
+  appState.companies=appState.companies.filter(x=>x.id!==id); saveState(); renderCompanies(); showToast('Societate ștearsă.','success');
+}
+
+// ============================================================
+// LOGIC
+// ============================================================
+function computeAlerts() {
+  const days=appState.settings.alertDays||30;
+  const warn=[],expired=[];
+  appState.contracts.forEach(c=>{
+    if(c.status==='Reziliat') return;
+    const diff=daysLeft(c.dataFinal);
+    if(diff<0) expired.push({...c,diff});
+    else if(diff<=days) warn.push({...c,diff});
+  });
+  return {warn,expired};
+}
+
+function daysLeft(dataFinal) {
+  const fin=new Date(dataFinal); fin.setHours(0,0,0,0);
+  return Math.ceil((fin-today)/86400000);
+}
+
+function contractsForYear(year) {
+  const yStart=new Date(year,0,1), yEnd=new Date(year,11,31);
+  return appState.contracts.filter(c=>new Date(c.dataInceput)<=yEnd && new Date(c.dataFinal)>=yStart);
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function statusBadge(s) { const m={'Activ':'badge-activ','Expirat':'badge-expirat','Reziliat':'badge-reziliat'}; return `<span class="badge ${m[s]||'badge-info'}">${s}</span>`; }
+function zileBadge(dl) {
+  if(dl<0) return `<span class="zile-chip zile-expired">Expirat ${Math.abs(dl)}z</span>`;
+  if(dl===0) return `<span class="zile-chip zile-danger">Expiră azi</span>`;
+  if(dl<=30) return `<span class="zile-chip zile-warn">${dl} zile</span>`;
+  return `<span class="zile-chip zile-ok">${dl} zile</span>`;
+}
+function fmtDate(d) { if(!d) return '—'; const [y,m,dd]=d.split('-'); return `${dd}.${m}.${y}`; }
+function fmtVal(v,m) { if(!v&&v!==0) return '—'; return Number(v).toLocaleString('ro-RO')+' '+(m||'RON'); }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  const year=parseInt(document.getElementById('dashYear').value)||ty;
+  document.getElementById('dashYearLabel').textContent=year;
+  let list=contractsForYear(year);
+  const socF=document.getElementById('dashFilterSoc').value;
+  const statusF=document.getElementById('dashFilterStatus').value;
+  if(socF) list=list.filter(c=>c.societateId===socF);
+  if(statusF) list=list.filter(c=>c.status===statusF);
+
+  const activ=list.filter(c=>c.status==='Activ').length;
+  const expirat=list.filter(c=>c.status==='Expirat').length;
+  const totalVal=list.reduce((a,c)=>a+(Number(c.valoare)||0),0);
+  document.getElementById('dashStats').innerHTML=`
+    <div class="stat-card stat-blue"><div class="stat-label">Total contracte</div><div class="stat-value">${list.length}</div><div class="stat-sub">în ${year}</div></div>
+    <div class="stat-card stat-green"><div class="stat-label">Active</div><div class="stat-value">${activ}</div></div>
+    <div class="stat-card stat-red"><div class="stat-label">Expirate</div><div class="stat-value">${expirat}</div></div>
+    <div class="stat-card stat-orange"><div class="stat-label">Valoare totală</div><div class="stat-value" style="font-size:1.3rem">${totalVal.toLocaleString('ro-RO')}</div><div class="stat-sub">RON</div></div>`;
+
+  const months=['Ian','Feb','Mar','Apr','Mai','Iun','Iul','Aug','Sep','Oct','Nov','Dec'];
+  let tlHtml=`<div class="timeline-header"><span style="text-align:left">Contract</span>${months.map(m=>`<span>${m}</span>`).join('')}</div>`;
+  if(!list.length) { tlHtml+=`<div style="padding:20px;color:var(--ink-faint);text-align:center;font-size:.85rem">Niciun contract pentru acest an</div>`; }
+  else list.forEach(c=>{
+    const s=new Date(c.dataInceput), e=new Date(c.dataFinal);
+    let cells='';
+    for(let m=0;m<12;m++){
+      const mS=new Date(year,m,1),mE=new Date(year,m+1,0);
+      const active=s<=mE&&e>=mS;
+      const isSt=s>=mS&&s<=mE, isEn=e>=mS&&e<=mE;
+      let cls='timeline-cell';
+      if(active){cls+=' active-month';if(isSt&&isEn)cls+=' single-month';else if(isSt)cls+=' start-month';else if(isEn)cls+=' end-month';}
+      cells+=`<div class="${cls}" title="${esc(c.denumire)}"></div>`;
+    }
+    tlHtml+=`<div class="timeline-row"><div class="timeline-label" title="${esc(c.denumire)}" style="${c.status!=='Activ'?'color:var(--ink-faint)':''}">${esc(c.denumire)}</div>${cells}</div>`;
+  });
+  document.getElementById('dashTimeline').innerHTML=tlHtml;
+
+  let tHtml='';
+  if(!list.length){ tHtml=`<div class="empty-state"><div class="empty-icon">📭</div><p>Niciun contract</p></div>`; }
+  else {
+    tHtml=`<table><thead><tr><th>#</th><th>Denumire</th><th>Societate</th><th>Nr.</th><th>Valabilitate</th><th>Status</th><th>Zile</th></tr></thead><tbody>`;
+    list.forEach((c,i)=>{
+      tHtml+=`<tr><td style="color:var(--ink-faint);font-size:.8rem">${i+1}</td><td><strong style="font-weight:600">${esc(c.denumire)}</strong></td><td style="color:var(--ink-soft)">${esc(c.societateNume)}</td><td style="color:var(--ink-muted)">${esc(c.nr)||'—'}</td><td class="nowrap" style="color:var(--ink-soft);font-size:.82rem">${fmtDate(c.dataInceput)} → ${fmtDate(c.dataFinal)}</td><td>${statusBadge(c.status)}</td><td>${zileBadge(daysLeft(c.dataFinal))}</td></tr>`;
+    });
+    tHtml+='</tbody></table>';
+  }
+  document.getElementById('dashTable').innerHTML=tHtml;
+}
+
+// ============================================================
+// CONTRACTE
+// ============================================================
+function renderContracts() {
+  const q=(document.getElementById('contractSearch').value||'').toLowerCase();
+  const socF=document.getElementById('contractFilterSoc').value;
+  const statusF=document.getElementById('contractFilterStatus').value;
+  const sort=document.getElementById('contractSort').value;
+  let list=appState.contracts.filter(c=>{
+    if(socF&&c.societateId!==socF) return false;
+    if(statusF&&c.status!==statusF) return false;
+    if(q&&!(c.denumire+c.societateNume+c.nr+c.observatii+c.responsabil).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if(sort==='expirare') list.sort((a,b)=>a.dataFinal.localeCompare(b.dataFinal));
+  else if(sort==='societate') list.sort((a,b)=>a.societateNume.localeCompare(b.societateNume));
+  else if(sort==='status') list.sort((a,b)=>a.status.localeCompare(b.status));
+  else if(sort==='data_sem') list.sort((a,b)=>(a.dataSem||'').localeCompare(b.dataSem||''));
+
+  let html='';
+  if(!list.length){ html=`<div class="empty-state"><div class="empty-icon">📄</div><p>Niciun contract găsit</p></div>`; }
+  else {
+    html=`<table><thead><tr><th>ID</th><th>Denumire</th><th>Societate</th><th>Nr.</th><th>Semnare</th><th>Valabilitate</th><th>Valoare</th><th>Status</th><th>Zile</th><th>PDF</th><th>Acțiuni</th></tr></thead><tbody>`;
+    list.forEach(c=>{
+      const hasPDF=!!c.pdfData;
+      html+=`<tr>
+        <td style="color:var(--ink-faint);font-size:.8rem">${c.id}</td>
+        <td><strong style="font-weight:600">${esc(c.denumire)}</strong>${c.observatii?`<br><span class="text-muted" style="font-size:.75rem">${esc(c.observatii.slice(0,50))}${c.observatii.length>50?'…':''}</span>`:''}</td>
+        <td>${esc(c.societateNume)}<br><span class="text-muted" style="font-size:.72rem">CUI: ${c.cui||'—'}</span></td>
+        <td style="color:var(--ink-muted)">${esc(c.nr)||'—'}</td>
+        <td class="nowrap" style="font-size:.82rem;color:var(--ink-soft)">${fmtDate(c.dataSem)}</td>
+        <td class="nowrap" style="font-size:.82rem;color:var(--ink-soft)">${fmtDate(c.dataInceput)}<br>→ ${fmtDate(c.dataFinal)}</td>
+        <td class="nowrap" style="font-weight:600">${fmtVal(c.valoare,c.moneda)}</td>
+        <td>${statusBadge(c.status)}</td>
+        <td>${zileBadge(daysLeft(c.dataFinal))}</td>
+        <td>${hasPDF?`<button class="btn btn-sm btn-ghost" onclick="viewPDF(${c.id})">👁️</button><button class="btn btn-sm btn-ghost" onclick="downloadPDF(${c.id})">⬇️</button>`:'<span style="color:var(--ink-faint);font-size:.8rem">—</span>'}</td>
+        <td class="nowrap">
+          <button class="btn btn-sm btn-ghost" onclick="openContractModal(${c.id})">✏️</button>
+          <button class="btn btn-sm btn-ghost" style="color:var(--accent)" onclick="confirmDelete(${c.id})">🗑️</button>
+        </td>
+      </tr>`;
+    });
+    html+='</tbody></table>';
+  }
+  document.getElementById('contracteTable').innerHTML=html;
+}
+
+// ============================================================
+// SOCIETĂȚI
+// ============================================================
+function renderCompanies() {
+  const q=(document.getElementById('socSearch').value||'').toLowerCase();
+  let list=appState.companies.filter(c=>!q||(c.name+c.cui+c.note).toLowerCase().includes(q));
+  list.sort((a,b)=>a.name.localeCompare(b.name));
+  let html='';
+  if(!list.length){ html=`<div class="empty-state"><div class="empty-icon">🏢</div><p>Nicio societate</p></div>`; }
+  else {
+    html=`<table><thead><tr><th>#</th><th>Denumire</th><th>CUI</th><th>Contracte</th><th>Note</th><th>Acțiuni</th></tr></thead><tbody>`;
+    list.forEach((c,i)=>{
+      const cnt=appState.contracts.filter(x=>x.societateId===c.id).length;
+      const cuiWarn=!c.cui?`<span class="badge badge-warning" style="margin-left:6px">de completat</span>`:'';
+      html+=`<tr>
+        <td style="color:var(--ink-faint);font-size:.8rem">${i+1}</td>
+        <td><strong style="font-weight:600">${esc(c.name)}</strong>${cuiWarn}</td>
+        <td style="font-family:monospace;font-size:.85rem">${c.cui||'<span style="color:var(--ink-faint)">—</span>'}</td>
+        <td><span class="badge badge-info">${cnt}</span></td>
+        <td style="color:var(--ink-muted);font-size:.83rem">${esc(c.note)||'—'}</td>
+        <td class="nowrap">
+          <button class="btn btn-sm btn-ghost" onclick="openCompanyModal('${c.id}')">✏️</button>
+          <button class="btn btn-sm btn-ghost" style="color:var(--accent)" onclick="deleteCompany('${c.id}')">🗑️</button>
+        </td>
+      </tr>`;
+    });
+    html+='</tbody></table>';
+  }
+  document.getElementById('societatiTable').innerHTML=html;
+}
+
+// ============================================================
+// ALERTE
+// ============================================================
+function renderAlerts() {
+  const {warn,expired}=computeAlerts();
+  const days=appState.settings.alertDays||30;
+  let html='';
+  if(!expired.length&&!warn.length){
+    html=`<div class="alert-banner success"><span class="alert-icon">✅</span><div class="alert-content"><h4>Totul în regulă!</h4><p>Nu există contracte ce necesită atenție.</p></div></div>`;
+  }
+  if(expired.length){
+    html+=`<div class="card mb-4"><div class="card-header" style="background:#fde8e8"><span class="card-title" style="color:#c0392b">🚨 Contracte expirate (${expired.length})</span></div><div class="table-wrap"><table><thead><tr><th>Denumire</th><th>Societate</th><th>Nr.</th><th>Expirat la</th><th>De zile</th><th>Status</th><th>Notificat</th><th>Acțiuni</th></tr></thead><tbody>`;
+    expired.forEach(c=>{
+      const notif=appState.notified.includes(c.id)?'<span class="badge badge-info">Da</span>':'<span class="badge badge-expirat">Nu</span>';
+      html+=`<tr><td><strong>${esc(c.denumire)}</strong></td><td>${esc(c.societateNume)}</td><td>${esc(c.nr)||'—'}</td><td class="nowrap">${fmtDate(c.dataFinal)}</td><td>${zileBadge(c.diff)}</td><td>${statusBadge(c.status)}</td><td>${notif}</td><td class="nowrap"><button class="btn btn-sm btn-outline" onclick="markNotified(${c.id})">✔ Notificat</button> <button class="btn btn-sm btn-ghost" onclick="openContractModal(${c.id})">✏️</button></td></tr>`;
+    });
+    html+='</tbody></table></div></div>';
+  }
+  if(warn.length){
+    html+=`<div class="card"><div class="card-header" style="background:var(--gold-light)"><span class="card-title" style="color:var(--gold)">⚠️ Expiră în ${days} zile (${warn.length})</span></div><div class="table-wrap"><table><thead><tr><th>Denumire</th><th>Societate</th><th>Nr.</th><th>Expiră la</th><th>Zile rămase</th><th>Status</th><th>Notificat</th><th>Acțiuni</th></tr></thead><tbody>`;
+    warn.forEach(c=>{
+      const notif=appState.notified.includes(c.id)?'<span class="badge badge-info">Da</span>':'<span class="badge badge-warning">Nu</span>';
+      html+=`<tr><td><strong>${esc(c.denumire)}</strong></td><td>${esc(c.societateNume)}</td><td>${esc(c.nr)||'—'}</td><td class="nowrap">${fmtDate(c.dataFinal)}</td><td>${zileBadge(c.diff)}</td><td>${statusBadge(c.status)}</td><td>${notif}</td><td class="nowrap"><button class="btn btn-sm btn-outline" onclick="markNotified(${c.id})">✔ Notificat</button> <button class="btn btn-sm btn-ghost" onclick="openContractModal(${c.id})">✏️</button></td></tr>`;
+    });
+    html+='</tbody></table></div></div>';
+  }
+  document.getElementById('alerteContent').innerHTML=html;
+}
+
+function markNotified(id) {
+  if(!appState.notified.includes(id)) appState.notified.push(id);
+  saveState(); renderAlerts(); updateAlertBadge(); showToast('Marcat ca notificat.','success');
+}
+
+function updateAlertBadge() {
+  const {warn,expired}=computeAlerts();
+  const cnt=warn.length+expired.length;
+  const badge=document.getElementById('alertBadge');
+  if(cnt>0){badge.textContent=cnt;badge.style.display='';}else badge.style.display='none';
+}
+
+// ============================================================
+// CONTRACT MODAL
+// ============================================================
+function openContractModal(id=null) {
+  currentPDFData=null; editingPDFCleared=false;
+  clearErrors();
+  const sel=document.getElementById('cSocietate');
+  sel.innerHTML='<option value="">— selectează —</option>';
+  [...appState.companies].sort((a,b)=>a.name.localeCompare(b.name)).forEach(c=>{
+    sel.innerHTML+=`<option value="${c.id}" data-cui="${esc(c.cui)}">${esc(c.name)}</option>`;
+  });
+  sel.innerHTML+='<option value="__new__">＋ Adaugă societate nouă…</option>';
+
+  if(id){
+    const c=appState.contracts.find(x=>x.id===id); if(!c) return;
+    document.getElementById('contractModalTitle').textContent='Editare contract';
+    document.getElementById('cId').value=c.id;
+    document.getElementById('cDenumire').value=c.denumire;
+    document.getElementById('cSocietate').value=c.societateId;
+    document.getElementById('cCUI').value=c.cui||'';
+    document.getElementById('cNr').value=c.nr||'';
+    document.getElementById('cStatus').value=c.status;
+    document.getElementById('cDataSem').value=c.dataSem||'';
+    document.getElementById('cDataInceput').value=c.dataInceput;
+    document.getElementById('cDataSfarsit').value=c.dataFinal;
+    document.getElementById('cValoare').value=c.valoare||'';
+    document.getElementById('cMoneda').value=c.moneda||'RON';
+    document.getElementById('cResponsabil').value=c.responsabil||'';
+    document.getElementById('cObservatii').value=c.observatii||'';
+    if(c.pdfData){
+      currentPDFData={data:c.pdfData,name:c.pdfName};
+      document.getElementById('pdfStatus').textContent=`PDF: ${c.pdfName||'document.pdf'}`;
+      document.getElementById('pdfActions').style.display='flex';
+    } else {
+      document.getElementById('pdfStatus').textContent='Niciun PDF atașat';
+      document.getElementById('pdfActions').style.display='none';
+    }
+  } else {
+    document.getElementById('contractModalTitle').textContent='Contract nou';
+    ['cId','cDenumire','cNr','cCUI','cValoare','cResponsabil','cObservatii'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('cSocietate').value='';
+    document.getElementById('cStatus').value='Activ';
+    document.getElementById('cDataSem').value=new Date().toISOString().slice(0,10);
+    document.getElementById('cDataInceput').value='';
+    document.getElementById('cDataSfarsit').value='';
+    document.getElementById('cMoneda').value='RON';
+    document.getElementById('cPDF').value='';
+    document.getElementById('pdfStatus').textContent='Niciun PDF atașat';
+    document.getElementById('pdfActions').style.display='none';
+  }
+  openModal('contractModal');
+}
+
+function onSocChange() {
+  const sel=document.getElementById('cSocietate');
+  if(sel.value==='__new__'){ sel.value=''; openCompanyModal(null,true); return; }
+  const opt=sel.options[sel.selectedIndex];
+  if(opt) document.getElementById('cCUI').value=opt.getAttribute('data-cui')||'';
+}
+
+function handlePDFUpload(input) {
+  const file=input.files[0]; if(!file) return;
+  if(file.type!=='application/pdf'){showToast('Selectați un fișier PDF!','error');return;}
+  if(file.size>5*1024*1024) showToast('PDF > 5MB — localStorage poate fi limitat.','warning');
+  const reader=new FileReader();
+  reader.onload=e=>{
+    currentPDFData={data:e.target.result,name:file.name};
+    document.getElementById('pdfStatus').textContent=`PDF încărcat: ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+    document.getElementById('pdfActions').style.display='flex';
+  };
+  reader.readAsDataURL(file);
+}
+
+function viewCurrentPDF() { if(currentPDFData) openPDFModal(currentPDFData.data,currentPDFData.name); }
+function removePDF() {
+  currentPDFData=null; editingPDFCleared=true;
+  document.getElementById('cPDF').value='';
+  document.getElementById('pdfStatus').textContent='PDF eliminat';
+  document.getElementById('pdfActions').style.display='none';
+}
+
+function saveContract() {
+  clearErrors(); let valid=true;
+  const denumire=document.getElementById('cDenumire').value.trim();
+  const societateId=document.getElementById('cSocietate').value;
+  const dataInceput=document.getElementById('cDataInceput').value;
+  const dataFinal=document.getElementById('cDataSfarsit').value;
+  if(!denumire){setError('errDenumire','Câmp obligatoriu');valid=false;}
+  if(!societateId){setError('errSocietate','Selectați o societate');valid=false;}
+  if(!dataInceput){setError('errDataInceput','Data obligatorie');valid=false;}
+  if(!dataFinal){setError('errDataSfarsit','Data obligatorie');valid=false;}
+  if(dataInceput&&dataFinal&&dataFinal<dataInceput){setError('errDataSfarsit','Data sfârșit ≥ data început');valid=false;}
+  if(!valid) return;
+  const soc=appState.companies.find(x=>x.id===societateId);
+  const idVal=document.getElementById('cId').value;
+  const c={
+    id:idVal?parseInt(idVal):null,
+    denumire,societateId,
+    societateNume:soc?soc.name:'',
+    cui:document.getElementById('cCUI').value.trim(),
+    nr:document.getElementById('cNr').value.trim(),
+    status:document.getElementById('cStatus').value,
+    dataSem:document.getElementById('cDataSem').value,
+    dataInceput,dataFinal,
+    valoare:parseFloat(document.getElementById('cValoare').value)||0,
+    moneda:document.getElementById('cMoneda').value,
+    responsabil:document.getElementById('cResponsabil').value.trim(),
+    observatii:document.getElementById('cObservatii').value.trim(),
+    pdfData:currentPDFData?currentPDFData.data:(editingPDFCleared?null:undefined),
+    pdfName:currentPDFData?currentPDFData.name:(editingPDFCleared?null:undefined)
+  };
+  if(!c.id){
+    delete c.id; addContract(c); showToast('Contract adăugat!','success');
+  } else {
+    if(!currentPDFData&&!editingPDFCleared){
+      const ex=appState.contracts.find(x=>x.id===c.id);
+      if(ex){c.pdfData=ex.pdfData;c.pdfName=ex.pdfName;}
+    }
+    updateContract(c); showToast('Contract actualizat!','success');
+  }
+  closeModal('contractModal');
+  renderContracts(); renderDashboard(); updateAlertBadge(); populateFilters();
+}
+
+// ============================================================
+// COMPANY MODAL
+// ============================================================
+function openCompanyModal(id=null,fromContract=false) {
+  companyModalFromContract=fromContract;
+  document.getElementById('socId').value=id||'';
+  document.getElementById('errSocNume').textContent='';
+  document.getElementById('errSocCUI').textContent='';
+  if(id){
+    const c=appState.companies.find(x=>x.id===id); if(!c) return;
+    document.getElementById('companyModalTitle').textContent='Editare societate';
+    document.getElementById('socNume').value=c.name;
+    document.getElementById('socCUI').value=c.cui;
+    document.getElementById('socNote').value=c.note||'';
+  } else {
+    document.getElementById('companyModalTitle').textContent='Societate nouă';
+    document.getElementById('socNume').value='';
+    document.getElementById('socCUI').value='';
+    document.getElementById('socNote').value='';
+  }
+  openModal('companyModal');
+}
+
+function saveCompany() {
+  document.getElementById('errSocNume').textContent='';
+  document.getElementById('errSocCUI').textContent='';
+  const name=document.getElementById('socNume').value.trim();
+  const cui=document.getElementById('socCUI').value.trim();
+  const note=document.getElementById('socNote').value.trim();
+  const id=document.getElementById('socId').value;
+  if(!name){document.getElementById('errSocNume').textContent='Câmp obligatoriu';return;}
+  if(cui&&!/^\d+$/.test(cui)) document.getElementById('errSocCUI').textContent='Atenție: CUI-ul ar trebui să fie numeric';
+  if(id){updateCompany({id,name,cui,note});showToast('Societate actualizată!','success');}
+  else {
+    const newC={name,cui,note}; addCompany(newC); showToast('Societate adăugată!','success');
+    if(companyModalFromContract){
+      closeModal('companyModal');
+      const sel=document.getElementById('cSocietate');
+      sel.innerHTML='<option value="">— selectează —</option>';
+      [...appState.companies].sort((a,b)=>a.name.localeCompare(b.name)).forEach(c=>{
+        sel.innerHTML+=`<option value="${c.id}" data-cui="${esc(c.cui)}">${esc(c.name)}</option>`;
+      });
+      sel.innerHTML+='<option value="__new__">＋ Adaugă societate nouă…</option>';
+      sel.value=newC.id; onSocChange();
+      populateFilters(); return;
+    }
+  }
+  closeModal('companyModal'); renderCompanies(); populateFilters();
+}
+
+// ============================================================
+// PDF
+// ============================================================
+function viewPDF(id) {
+  const c=appState.contracts.find(x=>x.id===id);
+  if(!c||!c.pdfData){showToast('Niciun PDF atașat.','error');return;}
+  openPDFModal(c.pdfData,c.pdfName,id);
+}
+
+function openPDFModal(data,name) {
+  document.getElementById('pdfModalTitle').textContent=name||'document.pdf';
+  const b64=data.includes(',')?(data.split(',')[1]):data;
+  const bin=atob(b64); const buf=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) buf[i]=bin.charCodeAt(i);
+  const blob=new Blob([buf],{type:'application/pdf'});
+  const url=URL.createObjectURL(blob);
+  document.getElementById('pdfFrame').src=url;
+  document.getElementById('pdfDownloadBtn').onclick=()=>{
+    const a=document.createElement('a'); a.href=url; a.download=name||'contract.pdf'; a.click();
+  };
+  openModal('pdfModal');
+}
+
+function downloadPDF(id) {
+  const c=appState.contracts.find(x=>x.id===id); if(!c||!c.pdfData) return;
+  const b64=c.pdfData.includes(',')?(c.pdfData.split(',')[1]):c.pdfData;
+  const bin=atob(b64); const buf=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) buf[i]=bin.charCodeAt(i);
+  const blob=new Blob([buf],{type:'application/pdf'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download=c.pdfName||'contract.pdf'; a.click();
+}
+
+function closePDFModal() { document.getElementById('pdfFrame').src='about:blank'; closeModal('pdfModal'); }
+
+// ============================================================
+// MODAL HELPERS
+// ============================================================
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function setError(id,msg){document.getElementById(id).textContent=msg;}
+function clearErrors(){['errDenumire','errSocietate','errDataInceput','errDataSfarsit'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='';});}
+
+// ============================================================
+// CONFIRM
+// ============================================================
+function confirmDelete(id) {
+  const c=appState.contracts.find(x=>x.id===id);
+  document.getElementById('confirmTitle').textContent='Șterge contract';
+  document.getElementById('confirmMessage').textContent=`Ești sigur că vrei să ștergi "${c?c.denumire:id}"? Acțiunea este ireversibilă.`;
+  document.getElementById('confirmBtn').textContent='Șterge';
+  document.getElementById('confirmBtn').onclick=()=>{deleteContract(id);closeModal('confirmModal');renderContracts();renderDashboard();updateAlertBadge();showToast('Contract șters.','success');};
+  openModal('confirmModal');
+}
+
+function confirmResetDemo() {
+  document.getElementById('confirmTitle').textContent='Resetare date demo';
+  document.getElementById('confirmMessage').textContent='Toate datele actuale vor fi înlocuite cu datele demo inițiale. Continui?';
+  document.getElementById('confirmBtn').textContent='Resetează';
+  document.getElementById('confirmBtn').onclick=()=>{initDemoData();closeModal('confirmModal');fullRender();showToast('Date demo restaurate!','success');};
+  openModal('confirmModal');
+}
+
+function confirmClearAll() {
+  document.getElementById('confirmTitle').textContent='Șterge toate contractele';
+  document.getElementById('confirmMessage').textContent='Toate contractele vor fi șterse (societățile se păstrează). Continui?';
+  document.getElementById('confirmBtn').textContent='Șterge tot';
+  document.getElementById('confirmBtn').onclick=()=>{appState.contracts=[];appState.nextId=1;appState.notified=[];saveState();closeModal('confirmModal');fullRender();showToast('Contractele au fost șterse.','success');};
+  openModal('confirmModal');
+}
+
+// ============================================================
+// EXPORT / IMPORT
+// ============================================================
+function exportCSV() {
+  const cols=['ID','Denumire','Societate','CUI','Nr Contract','Data Semnare','Data Inceput','Data Final','Valoare','Moneda','Responsabil','Observatii','Status'];
+  let csv='\uFEFF'+cols.join(';')+'\n';
+  appState.contracts.forEach(c=>{
+    csv+=[c.id,c.denumire,c.societateNume,c.cui,c.nr,c.dataSem,c.dataInceput,c.dataFinal,c.valoare,c.moneda,c.responsabil,c.observatii,c.status].map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(';')+'\n';
+  });
+  dlBlob(csv,'contracte.csv','text/csv;charset=utf-8');
+}
+
+function exportJSON() {
+  const json=JSON.stringify(appState,null,2);
+  dlBlob(json,'registru_backup_'+new Date().toISOString().slice(0,10)+'.json','application/json');
+}
+
+function importJSON() {
+  const file=document.getElementById('importFile').files[0];
+  if(!file){showToast('Selectați un fișier JSON!','error');return;}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try {
+      const data=JSON.parse(e.target.result);
+      if(!data.contracts||!data.companies) throw new Error('Format invalid');
+      appState=data;
+      if(!appState.settings) appState.settings={alertDays:30};
+      if(!appState.notified) appState.notified=[];
+      saveState(); fullRender(); showToast('Import reușit!','success');
+    } catch(err){ showToast('Eroare la import: '+err.message,'error'); }
+  };
+  reader.readAsText(file);
+}
+
+function dlBlob(content,filename,type) {
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download=filename; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function printContracts() {
+  const year=parseInt(document.getElementById('printYear').value)||ty;
+  const list=contractsForYear(year);
+  let html=`<h2>Lista contracte — ${year}</h2><br><table border="1" cellpadding="6" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>#</th><th>Denumire</th><th>Societate</th><th>Nr.</th><th>Valabilitate</th><th>Valoare</th><th>Status</th></tr></thead><tbody>`;
+  list.forEach((c,i)=>{ html+=`<tr><td>${i+1}</td><td>${esc(c.denumire)}</td><td>${esc(c.societateNume)}</td><td>${esc(c.nr)||'—'}</td><td>${fmtDate(c.dataInceput)} — ${fmtDate(c.dataFinal)}</td><td>${fmtVal(c.valoare,c.moneda)}</td><td>${c.status}</td></tr>`; });
+  html+=`</tbody></table><p style="margin-top:12px;font-size:11px;color:#666">Generat: ${new Date().toLocaleString('ro-RO')}</p>`;
+  const w=window.open('','_blank','width=800,height=600');
+  w.document.write(`<html><head><title>Contracte ${year}</title></head><body>${html}</body></html>`);
+  w.document.close(); w.print();
+}
+
+// ============================================================
+// SETTINGS
+// ============================================================
+function saveSettings() {
+  appState.settings.alertDays=parseInt(document.getElementById('settingsDays').value)||30;
+  saveState(); updateAlertBadge(); showToast('Setări salvate!','success'); updateStorageInfo();
+}
+
+function updateStorageInfo() {
+  try {
+    const raw=localStorage.getItem('registruContracte_v2')||'';
+    const mb=(raw.length*2/1024/1024).toFixed(2);
+    document.getElementById('storageInfo').innerHTML=`<p class="text-muted">Spațiu folosit: <strong>${mb} MB</strong> / ~5 MB disponibil în localStorage</p>`;
+  } catch(e){}
+}
+
+// ============================================================
+// FILTERS
+// ============================================================
+function populateFilters() {
+  const socs=[...appState.companies].sort((a,b)=>a.name.localeCompare(b.name));
+  ['dashFilterSoc','contractFilterSoc'].forEach(id=>{
+    const el=document.getElementById(id); const val=el.value;
+    el.innerHTML='<option value="">Toate societățile</option>';
+    socs.forEach(c=>el.innerHTML+=`<option value="${c.id}"${val===c.id?' selected':''}>${esc(c.name)}</option>`);
+  });
+  const years=[]; for(let y=ty-3;y<=ty+5;y++) years.push(y);
+  ['dashYear','printYear'].forEach(id=>{
+    const el=document.getElementById(id); const val=el.value||ty;
+    el.innerHTML=''; years.forEach(y=>el.innerHTML+=`<option value="${y}"${y==val?' selected':''}>${y}</option>`);
+  });
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg,type='success') {
+  const icons={'success':'✓','error':'✕','warning':'⚠'};
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;
+  el.innerHTML=`<span style="font-size:.9rem">${icons[type]||'ℹ'}</span> ${msg}`;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),400);},3000);
+}
+
+// ============================================================
+// NAV
+// ============================================================
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(t=>t.classList.remove('active'));
+  const pageEl=document.getElementById('page-'+page);
+  if(pageEl) pageEl.classList.add('active');
+  const tab=document.querySelector(`.nav-item[data-page="${page}"]`);
+  if(tab) tab.classList.add('active');
+  if(page==='dashboard') renderDashboard();
+  if(page==='contracte') renderContracts();
+  if(page==='societati') renderCompanies();
+  if(page==='alerte') renderAlerts();
+  if(page==='setari'){ document.getElementById('settingsDays').value=appState.settings.alertDays||30; updateStorageInfo(); }
+}
+
+function goToAlerts() { closeModal('alertModal'); showPage('alerte'); }
+
+// ============================================================
+// STARTUP ALERTS
+// ============================================================
+function checkStartupAlerts() {
+  const {warn,expired}=computeAlerts();
+  if(!warn.length&&!expired.length) return;
+  let html='';
+  if(expired.length) html+=`<div class="alert-banner danger"><span class="alert-icon">🚨</span><div class="alert-content"><h4>${expired.length} contract(e) expirate!</h4><ul style="margin-top:6px;padding-left:16px;font-size:.85rem">${expired.map(c=>`<li>${esc(c.denumire)} — ${fmtDate(c.dataFinal)}</li>`).join('')}</ul></div></div>`;
+  if(warn.length) html+=`<div class="alert-banner warning"><span class="alert-icon">⚠️</span><div class="alert-content"><h4>${warn.length} contract(e) expiră în curând!</h4><ul style="margin-top:6px;padding-left:16px;font-size:.85rem">${warn.map(c=>`<li>${esc(c.denumire)} — ${fmtDate(c.dataFinal)} (${c.diff} zile)</li>`).join('')}</ul></div></div>`;
+  document.getElementById('alertModalBody').innerHTML=html;
+  openModal('alertModal');
+}
+
+// ============================================================
+// FULL RENDER
+// ============================================================
+function fullRender() {
+  populateFilters(); renderDashboard(); renderContracts(); renderCompanies(); renderAlerts(); updateAlertBadge();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', ()=>{
+  loadState();
+  populateFilters();
+  renderDashboard();
+  renderContracts();
+  renderCompanies();
+  updateAlertBadge();
+  updateStorageInfo();
+
+  document.querySelectorAll('.nav-item').forEach(tab=>{
+    tab.addEventListener('click', ()=>showPage(tab.dataset.page));
+  });
+
+  document.querySelectorAll('.modal-overlay').forEach(ov=>{
+    ov.addEventListener('click', e=>{
+      if(e.target===ov){ if(ov.id==='pdfModal') closePDFModal(); else closeModal(ov.id); }
+    });
+  });
+
+  setTimeout(checkStartupAlerts, 600);
+});
+</script>
+</body>
+</html>
